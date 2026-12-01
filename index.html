@@ -121,6 +121,11 @@ em.v{background-image:linear-gradient(120deg,#b49dff,#3ec5ff,#b49dff)}
 .orb .rueda i{position:absolute;left:50%;top:-11px;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:#ffe08a;box-shadow:0 0 26px 6px rgba(255,185,56,.8)}
 .orb .rueda i:nth-child(2){top:auto;bottom:-11px;background:#b49dff;box-shadow:0 0 26px 6px rgba(139,108,255,.8)}
 .ent{position:absolute}
+.portada .rejilla{inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000 15%,transparent 72%)}
+.halo{position:absolute;left:50%;top:48%;width:820px;height:820px;margin:-410px 0 0 -410px;border-radius:50%;background:radial-gradient(circle,rgba(255,185,56,.26) 0%,rgba(139,108,255,.16) 42%,rgba(0,0,0,0) 68%)}
+.slide.on .halo{animation:popa 1.2s ease .1s both,respira 7s ease-in-out 1.4s infinite}
+@keyframes respira{50%{transform:scale(1.08);opacity:.75}}
+.suelo{position:absolute;left:50%;bottom:30px;width:640px;height:80px;margin-left:-320px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.65),rgba(0,0,0,0) 70%)}
 .fc{position:absolute;inset:0;background:#fff;border-radius:34px;box-shadow:0 60px 100px -34px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.5);overflow:hidden}
 .fc img{width:100%;height:100%;object-fit:contain;padding:18px}
 .fc .bar{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.75) 48%,rgba(255,255,255,0) 62%);transform:translateX(-130%);animation:barrido 5.5s ease-in-out infinite}
@@ -408,6 +413,7 @@ em.v{background-image:linear-gradient(120deg,#b49dff,#3ec5ff,#b49dff)}
 .slide.on .firma{animation:sello .55s cubic-bezier(.2,1.6,.4,1) 1.2s both}
 .pr-f{margin-top:22px;font-size:30px;display:flex;align-items:center;gap:18px;font-weight:700}
 .gracias{display:flex;flex-direction:column;justify-content:center}
+.gracias>.tag{align-self:flex-start}
 .gracias .mega{font-size:150px}
 .gracias p{font-size:34px;color:#cbd1dd;margin:20px 0 0}
 .contactos{display:flex;gap:20px;margin-top:56px}
@@ -533,14 +539,14 @@ var H = [];
 
 /* ---------- portada ---------- */
 H.push(sl({title:'Portada', cls:'portada', tono:'vio', html:
-  '<canvas class="abs" width="1920" height="1080"></canvas>' +
+  '<div class="rejilla abs"></div>' +
   '<div><span class="tag a"' + d(.05) + '>Propuesta de COMPOUND para StiviBags</span>' +
   '<h1 class="p-h1"><span class="l"' + d(.2) + '>Más ventas.</span><span class="l"' + d(.42) + '>Más horas.</span><span class="l"' + d(.64) + '><em class="o brillo">El mismo equipo.</em></span></h1>' +
-  '<p class="p-sub a"' + d(.95) + '>Lo que hablamos con Joan el 1 de diciembre, convertido en números y en demos.</p>' +
+  '<p class="p-sub a"' + d(.95) + '>Lo que hablamos el 1 de diciembre, convertido en números y en demos.</p>' +
   '<div class="p-chips"><span class="pop"' + d(1.15) + '>💬 WhatsApp que vende <b>24/7</b></span><span class="pop"' + d(1.27) + '>🛒 Una web que <b>convierte</b></span><span class="pop"' + d(1.39) + '>⏱️ <b>≈ 30 h</b> al mes para Cintia</span><span class="pop"' + d(1.51) + '>💶 <b>≈ 27.000 €</b> al año en juego</span></div>' +
   '<div class="p-cta">Haz clic para empezar <i>→</i></div></div>' +
   '<div class="esc"><div class="esc-g">' +
-   '<div class="orb a"' + d(.3) + '><div class="anillo"></div><div class="rueda"><i></i><i></i></div></div>' +
+   '<div class="halo"></div><div class="suelo a"' + d(.4) + '></div>' +
    '<div class="ent e1 a"' + d(.45) + '><div class="fc"><img src="img/stivibags-horyzon-lite-maleta-cabina-negro-01.jpg" alt=""><span class="bar"></span></div></div>' +
    '<div class="ent e2 a"' + d(.6) + '><div class="fc"><img src="img/stivibags-nylontech-mochila-verde-mar-01.jpg" alt=""><span class="bar"></span></div></div>' +
    '<div class="ent e3 a"' + d(.75) + '><div class="fc"><img src="img/stivibags-ecowave-maleta-cabina-amarillo-01.jpg" alt=""><span class="bar"></span></div></div>' +
@@ -597,7 +603,7 @@ H.push(problema(2, {t:'Cintia atiende sola, y <em class="r">todo a mano</em>',
   qp:'Cintia lleva sola toda la atención: unas 3 horas al día contestando correos y mensajes, a mano.',
   cb:'≈ ' + n(63, {del:1100}) + ' h al mes', cp:'(3 h × 21 días). La mitad, unas 30 h, las puede llevar un asistente sin que el cliente note la diferencia.',
   ar:'El asistente contesta lo repetido con vuestros datos; Cintia, solo lo que necesita una persona. <span class="ir">→ Pieza 1</span>',
-  e:'<span class="pill h">Con lo que nos contaste</span>3 h al día de atención · en el pre-análisis lo medimos con Cintia'}));
+  e:'<span class="pill h">Con lo que nos contaste</span>3 h al día de atención · en el diagnóstico lo medimos con Cintia'}));
 
 H.push(problema(3, {t:'200 tiendas, y <em class="r">todo pasa por el comercial</em>',
   v:'<div class="tv"><div class="flujo">' +
@@ -652,7 +658,7 @@ H.push(problema(7, {t:'Tu tiempo se va en gestión, y <em class="r">la IA solo t
   qp:'Presupuestos, cobros e informes se te comen horas, sobre todo en temporada. Usas bien ChatGPT, pero eres el único.',
   cb:'≈ ' + n(23, {del:1100}) + ' días al año', cp:'de trabajo, si recuperas 4 horas a la semana (≈ 7.400 €, a 40 € la hora).',
   ar:'IA conectada a vuestros programas y para todo el equipo: el parte del lunes y los cobros, solos. <span class="ir">→ Pieza 5</span>',
-  e:'<span class="pill h">Con lo que nos contaste</span>4 h a la semana es una suposición prudente: lo medimos contigo en el pre-análisis'}));
+  e:'<span class="pill h">Con lo que nos contaste</span>4 h a la semana es una suposición prudente: lo medimos contigo en el diagnóstico'}));
 
 H.push(sl({title:'Lo que hay en juego cada año', sec:1, tono:'oro', html:
   '<span class="tag a">Estimación prudente, con lo que nos contaste</span><h2 class="h2 a"' + d(.06) + '>Lo que hay <em class="o brillo">en juego</em> cada año</h2>' +
@@ -662,7 +668,7 @@ H.push(sl({title:'Lo que hay en juego cada año', sec:1, tono:'oro', html:
    '<div class="ec flip"' + d(.9) + '><span class="e">🏪</span><b>≈ ' + n(12000, {del:1100}) + ' €</b><span>Pedidos de tiendas</span><small>Si 1 de cada 10 tiendas repone una vez más al año (600 € por pedido)</small></div><div class="opr pop"' + d(1.15) + '>=</div>' +
    '<div class="ec tot borde-vivo pop"' + d(1.35) + '><span class="e">🎯</span><b>≈ ' + n(27000, {del:1500, dur:1800}) + ' €</b><span>al año</span><small>Sin contar las ventas que recupere la web</small></div>' +
   '</div>' +
-  '<div class="navidad vidrio a"' + d(1.8) + '><span class="e">🎄</span><div>En Navidad, cada noche sin respuesta es un regalo que se compra en otra tienda. En el pre-análisis cambiamos estas suposiciones por <b>vuestros datos reales</b>.</div></div>'}));
+  '<div class="navidad vidrio a"' + d(1.8) + '><span class="e">🎄</span><div>En Navidad, cada noche sin respuesta es un regalo que se compra en otra tienda. En el diagnóstico cambiamos estas suposiciones por <b>vuestros datos reales</b>.</div></div>'}));
 
 /* ---------- qué haríamos ---------- */
 H.push(sl({title:'Un solo sistema', sec:2, tono:'verde', html:
@@ -682,7 +688,7 @@ var V = [
  {t:'Posventa y reseñas, <em class="g">sin miedo</em>', cb:'6', demo:'sres', hoy:'Seguimiento básico por correo y 0 reseñas', con:'Tras cada entrega, el mismo WhatsApp a todos: si algo falla, lo arregla Cintia; si va bien, dejan su reseña',
   r:[['En privado', 'las quejas, primero'], ['Reseñas', 'en vuestras fichas'], ['Todos', 'reciben el mismo mensaje']]},
  {t:'Tu gestión, con IA <em class="g">para todo el equipo</em>', cb:'7', demo:'s7', hoy:'Presupuestos, cobros e informes a mano; la IA, solo tú', con:'IA conectada a vuestros programas: el parte del lunes en tu WhatsApp y los cobros que se reclaman solos',
-  r:[['8:00', 'el parte, cada lunes'], ['Cobros', 'reclamados solos'], ['Equipo', 'con IA, no solo tú']]}
+  r:[['8:00', 'el parte, cada lunes'], ['Cobros', 'reclamados solos'], ['Equipo', 'con IA, no solo tú']], pill:'Demo · así te llega a ti'}
 ];
 function solucion(x, etiqueta, sec, tono){
   return sl({title:x.t, sec:sec, demo:x.demo, tono:tono || 'verde', html:
@@ -691,10 +697,10 @@ function solucion(x, etiqueta, sec, tono){
     '<div class="hc"><div class="hc-r hoy izq"' + d(.2) + '><span>✗ Hoy</span><div>' + x.hoy + '</div></div><div class="hc-r con izq"' + d(.38) + '><span>✓ Con COMPOUND</span><div>' + x.con + '</div></div></div>' +
     '<p class="res-h a"' + d(.5) + '>Lo que ganáis</p>' +
     '<div class="res" style="perspective:1200px">' + x.r.map(function(r, j){ return '<div class="flip"' + d((0.6 + j * 0.12).toFixed(2)) + '><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('') + '</div></div>' +
-    '<div class="sol-der"><span class="demo-pill pop"' + d(.9) + '>Demo · lo que vería tu cliente</span><div class="phone"><div class="scr"><div class="wa-h"></div><div class="chat"></div></div></div><button class="replay">↻ Ver otra vez</button></div></div>'});
+    '<div class="sol-der"><span class="demo-pill pop"' + d(.9) + '>' + (x.pill || 'Demo · así lo ve tu cliente') + '</span><div class="phone"><div class="scr"><div class="wa-h"></div><div class="chat"></div></div></div><button class="replay">↻ Ver otra vez</button></div></div>'});
 }
 V.forEach(function(x, i){
-  H.push(solucion(x, 'Pieza ' + (i + 1) + ' de ' + V.length + ' · arregla el punto ' + x.cb, 2));
+  H.push(solucion(x, 'Pieza ' + (i + 1) + ' de ' + V.length + ' · arregla ' + (x.cb.indexOf(' y ') > 0 ? 'los puntos ' : 'el punto ') + x.cb, 2));
   if (x.demo === 'sres') H.push(sl({title:'Por qué las reseñas venden', sec:2, tono:'verde', html:
     '<span class="tag g a">Reseñas sin miedo</span><h2 class="h2 a"' + d(.06) + '>Por qué las reseñas venden, <em class="g brillo">también las que no son perfectas</em></h2>' +
     '<div class="estudio">' +
@@ -745,12 +751,12 @@ H.push(sl({title:'Para la dirección de Almen Ibor', sec:4, id:'almen-ibor', ton
   '<p class="ev abs a"' + d(1) + '><span class="pill v">Verificado</span>almenibor.com no tiene precios ni botón para pedir presupuesto · las dos webs dan el mismo teléfono (93 846 69 36)</p>'}));
 
 H.push(solucion({t:'Ejemplo: de la consulta <em class="o">al presupuesto con el logo</em>', demo:'s2', hoy:'Lo vemos con vosotros: cuánto tarda hoy un presupuesto con maqueta', con:'La consulta se convierte sola en ficha y en propuesta con la maqueta del logo',
-  r:[['Minutos', 'de la consulta a la propuesta'], ['2 y 5 días', 'seguimiento automático'], ['1 sistema', 'para los dos negocios']]}, 'Almen Ibor · ejemplo', 4, 'oro'));
+  r:[['Minutos', 'de la consulta a la propuesta'], ['2 y 5 días', 'seguimiento automático'], ['1 sistema', 'para los dos negocios']], pill:'Demo · así lo ve el cliente'}, 'Almen Ibor · ejemplo', 4, 'oro'));
 
 H.push(sl({title:'¿Os encaja también en Almen Ibor?', sec:4, tono:'oro', cls:'gracias', html:
   '<span class="tag a">Para la dirección de Almen Ibor</span><h2 class="h2 a"' + d(.06, 'font-size:74px;margin-bottom:10px') + '>¿Os encaja <em class="o brillo">también en Almen Ibor?</em></h2>' +
-  '<p class="lead a"' + d(.14) + '>Contestadnos por correo y lo incluimos. El pre-análisis sirve para los dos negocios.</p>' +
-  '<div class="ambos"><div class="lg vidrio izq"' + d(.3) + '>StiviBags<small>tienda y marca</small></div><div class="sg pop"' + d(.55) + '>+</div><div class="lg vidrio izq"' + d(.65) + '>Almen Ibor<small>regalo de empresa</small></div><div class="sg pop"' + d(.9) + '>=</div><div class="uno borde-vivo pop"' + d(1.1) + '><b>1 pre-análisis online</b><span>490 € + IVA · se descuenta del presupuesto final</span></div></div>' +
+  '<p class="lead a"' + d(.14) + '>Contestadnos por correo y lo incluimos. El diagnóstico sirve para los dos negocios.</p>' +
+  '<div class="ambos"><div class="lg vidrio izq"' + d(.3) + '>StiviBags<small>tienda y marca</small></div><div class="sg pop"' + d(.55) + '>+</div><div class="lg vidrio izq"' + d(.65) + '>Almen Ibor<small>regalo de empresa</small></div><div class="sg pop"' + d(.9) + '>=</div><div class="uno borde-vivo pop"' + d(1.1) + '><b>1 diagnóstico online</b><span>490 € + IVA · se descuenta del presupuesto final</span></div></div>' +
   '<div class="correo-cta vidrio a"' + d(1.4) + '><span>✉️</span>Basta con responder al correo de esta propuesta (Joan os lo puede reenviar).</div>'}));
 
 /* ---------- siguiente paso ---------- */
@@ -768,15 +774,14 @@ H.push(sl({title:'Resumen', sec:5, tono:'vio', html:
 
 H.push(sl({title:'Cómo empezamos', sec:5, tono:'vio', html:
   '<span class="tag v a">Si os encaja</span><h2 class="h2 a"' + d(.06, 'font-size:72px;margin-bottom:26px') + '>Empezamos <em class="o brillo">esta misma semana</em></h2><div class="pr-g">' +
-  '<div class="pr-c hl borde-vivo flip"' + d(.2) + '><div class="n">Paso 1 · esta semana</div><h3>Pre-análisis online de StiviBags y Almen Ibor</h3><ul><li>Una sesión con vuestro equipo</li><li>Revisamos web, WhatsApp, correo y vuestro programa de gestión</li><li>El plan: qué automatizar primero, cuánto cuesta y cuánto os devuelve</li></ul>' +
+  '<div class="pr-c hl borde-vivo flip"' + d(.2) + '><div class="n">Paso 1 · esta semana</div><h3>Diagnóstico online de StiviBags y Almen Ibor</h3><ul><li>Una sesión con vuestro equipo</li><li>Revisamos web, WhatsApp, correo y vuestro programa de gestión</li><li>El plan: qué automatizar primero, cuánto cuesta y cuánto os devuelve</li></ul>' +
    '<div class="precio"><b>' + n(490, {del:700, dur:1100}) + ' € + IVA</b><span>592,90 € · sirve para los dos negocios y se descuenta del presupuesto final</span></div>' +
-   '<a class="btn y pago" href="' + STRIPE + '"' + ext + '>Empezar el pre-análisis ↗</a><small class="alt">¿Preferís transferencia? Contestad al correo y os mandamos la proforma.</small></div>' +
+   '<a class="btn y pago" href="' + STRIPE + '"' + ext + '>Empezar el diagnóstico ↗</a><small class="alt">¿Preferís transferencia? Contestad al correo y os mandamos la proforma.</small></div>' +
   '<div class="pr-c vidrio flip"' + d(.4) + '><div class="n">Paso 2 · en 1-2 semanas</div><h3>Presupuesto cerrado, bajo contrato</h3><ul><li>El retorno, calculado con vuestros datos reales</li><li>Qué hacemos, plazos, precio y cómo se miden los resultados: todo por escrito</li><li>Realistas: solo firmamos lo que podemos cumplir</li></ul><span class="firma">✍️ Bajo contrato</span></div>' +
   '<div class="pr-c vidrio flip"' + d(.6) + '><div class="n">Paso 3</div><h3>Implantación por fases</h3><ul><li>Primero, lo que más rinde</li><li>StiviBags y, si queréis, Almen Ibor</li><li>Sin cambiar vuestro programa de gestión</li></ul></div></div>' +
   '<div class="pr-f a"' + d(1) + '><span style="font-size:46px">🎄</span><span>Si empezamos esta semana, tenéis el plan <em class="o">antes de Navidad</em>.</span></div>'}));
 
 H.push(sl({title:'Gracias', sec:5, tono:'vio', cls:'gracias', html:
-  '<canvas class="abs" width="1920" height="1080"></canvas>' +
   '<span class="tag v a">COMPOUND</span><div class="mega a"' + d(.12) + '>Gracias, <em class="o brillo">Joan</em></div><p class="a"' + d(.25) + '>Automatizamos la operativa de empresas con IA, conectados a lo que ya usan. Somos Meta Tech Provider.</p>' +
   '<div class="contactos"><a class="vidrio pop"' + d(.5) + ' href="' + CAL + '"' + ext + '><small>Reunión</small>cal.com/smart-compound/reunion-negocio</a><a class="vidrio pop"' + d(.65) + ' href="' + WA + '"' + ext + '><small>WhatsApp</small>854 78 87 07</a><a class="vidrio pop"' + d(.8) + ' href="' + TEL + '"><small>Teléfono</small>854 78 87 07</a></div>'}));
 
@@ -816,10 +821,10 @@ var DEMOS = {
   {c:'¡Hola! Somos Maletería del Carmen, de Valencia. 6 Skye cabina negro y 4 Horyzon Lite cabina azul petróleo, ¿hay stock?', h:'7:40'},
   {a:'¡Buenos días! Sí, hay stock de las dos. Os preparamos la proforma:', h:'7:40'},
   {nota:{tit:'Proforma · Maletería del Carmen', sub:'Valencia', cls:'n-dato', ico:'€', filas:['6 × Skye maleta de cabina 55 cm · negro', '4 × Horyzon Lite maleta de cabina 55 cm · azul petróleo', 'Importes según vuestra tarifa de tienda']}, h:'7:41'},
-  {a:'Por cierto, ¿tenéis la Airmax II en el expositor? Entra bajo el asiento en 6 de las 8 aerolíneas de nuestra tabla. ¿Os reservamos 2?', q:['Sí, 2 Airmax II', 'Esta vez no'], h:'7:41'},
-  {c:'Sí, 2 Airmax II', pick:'Sí, 2 Airmax II', h:'7:43'},
+  {a:'Por cierto, ¿tenéis la Adventure Eco Underseat en el expositor? Va bajo el asiento en Ryanair y en Vueling: la que más se pregunta en Navidad. ¿Os reservamos 2?', q:['Sí, 2 Underseat', 'Esta vez no'], h:'7:41'},
+  {c:'Sí, 2 Underseat', pick:'Sí, 2 Underseat', h:'7:43'},
   {a:'¡Gracias! Pedido registrado: sale hoy. ¡Buena semana!', h:'7:43'},
-  {gana:{v:'+12 maletas', t:'Pedido a las 7:40, antes de abrir, y con 2 Airmax II de venta extra'}}]},
+  {gana:{v:'+12 piezas', t:'Pedido a las 7:40, antes de abrir, y con 2 Underseat de venta extra'}}]},
  sres:{cab:CAB_SB, p:[
   {d:'Jueves · 18:00'},
   {s:'3 días después de la entrega · el mismo mensaje a todos'},
@@ -840,7 +845,7 @@ var DEMOS = {
   {a:'Buenos días, Joan. Tu parte de la semana 👇', h:'8:00'},
   {barras:{tit:'Ventas de la semana', sub:'Datos de ejemplo', filas:[['Tiendas', 9650], ['Web', 2310]]}, h:'8:00'},
   {nota:{tit:'Cobros', sub:'Datos de ejemplo', cls:'n-aviso', ico:'€', filas:['2 facturas de tiendas vencidas: recordatorio enviado solo', '1 ya está pagada esta mañana']}, h:'8:00'},
-  {nota:{tit:'Tiendas', sub:'Datos de ejemplo', cls:'n-ficha', ico:'↗', filas:['3 tiendas llevan 60 días sin pedir', 'La novedad Airmax II: la han visto 41 tiendas']}, h:'8:00'},
+  {nota:{tit:'Tiendas', sub:'Datos de ejemplo', cls:'n-ficha', ico:'↗', filas:['3 tiendas llevan 60 días sin pedir', 'El aviso de Navidad: lo han visto 41 tiendas']}, h:'8:00'},
   {a:'¿Escribimos a las 3 tiendas para ofrecerles reposición?', q:['Sí, escribidles', 'Mejor las llamamos'], h:'8:01'},
   {c:'Sí, escribidles', pick:'Sí, escribidles', h:'8:12'},
   {a:'Hecho. El lunes que viene verás en el parte qué han respondido.', h:'8:12'},
